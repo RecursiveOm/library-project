@@ -1,0 +1,18 @@
+body{
+    background-color: black;
+}
+div{
+    color: white;
+    text-align: center;
+    font-size: 30px;
+}
+#details{
+    font-size: 15px;
+    text-align: left;
+}
+#booktest{
+    color:red;
+    text-align: left;
+    margin: 5rem;
+    font-size: 24px;
+}
