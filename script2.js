@@ -1,12 +1,31 @@
-let index = localStorage.getItem("bookIndex");
-let startingdiv = document.querySelector("#startingdiv");
+async function loadBook() {
 
-startingdiv.innerText = books[index][0];
+    let id = localStorage.getItem("bookIndex");
 
-let details=document.querySelector("#details");
+    const response = await fetch("./books.json");
+    const data = await response.json();
 
-details.innerText = `${books[index][0]} By ${books[index][1]} \n Realase date = 19/05/2003 \n Category: ${books[index][2]} \n\n`
+    const selectedBook = data.results.find(
+        book => book.id == id
+    );
 
-let ff= document.querySelector("#booktest");
+    if (!selectedBook) return;
 
-ff.innerText= books[index][3];
+    document.querySelector("#startingdiv").innerText =
+        selectedBook.title;
+
+    document.querySelector("#details").innerText =
+`${selectedBook.title}
+By ${selectedBook.authors?.[0]?.name || "Unknown"}
+
+Language: ${selectedBook.languages?.[0] || "Unknown"}
+Downloads: ${selectedBook.download_count}`;
+
+    const bookResponse = await fetch("./one.txt");
+    const bookText = await bookResponse.text();
+
+    document.querySelector("#booktest").innerText =
+        bookText;
+}
+
+loadBook();

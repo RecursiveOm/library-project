@@ -33,6 +33,7 @@ button{
     padding: 10px;
     word-break: break-all;
     color: 8d99ae;
+    
 }
 
 body{
@@ -50,5 +51,5 @@ body{
     text-align: center;
     font-family: 'Tiro Devanagari Sanskrit', serif;
     font-size: 30px;
-    color: white;
+    color: black;
 }
